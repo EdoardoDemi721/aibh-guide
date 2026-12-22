@@ -21,6 +21,6 @@ Struttura statica per GitHub Pages: HTML/CSS/JS puri, **corsi e FAQ separati nei
 
 ## Deploy e cache degli asset
 
-Il workflow `.github/workflows/pages.yml` pubblica il sito su GitHub Pages ad ogni push su `main` (o avvio manuale). Durante la build, gli URL locali di JS, CSS, JSON e degli altri asset statici ricevono automaticamente `?v=<commit SHA>`; i percorsi restano relativi e non è necessario aggiornare versioni a mano.
+Il workflow `.github/workflows/pages.yml` pubblica il sito su GitHub Pages ad ogni push su `main` (o avvio manuale). Durante la build, gli URL locali di JS, CSS, JSON e degli altri asset statici ricevono automaticamente `?v=<commit SHA>`; i percorsi restano relativi e non è necessario aggiornare versioni a mano. Ogni pagina verifica inoltre il manifest `version.json` con una richiesta non memorizzata nella cache e si ricarica con la nuova versione se l'HTML visualizzato è rimasto indietro.
 
 `js/cache-bust.js` applica la stessa versione alle richieste dinamiche locali via `fetch`, `XMLHttpRequest` e agli elementi `<script>`/`<link>` creati a runtime. Per URL dinamici usati con API diverse, si può chiamare `assetUrl(url)`. In locale la pagina continua a funzionare con la versione `local`; l'output generato in `_site/` è ignorato da Git.

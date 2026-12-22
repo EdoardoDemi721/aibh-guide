@@ -13,8 +13,8 @@ class BuildSiteTests(unittest.TestCase):
             (source / "js").mkdir()
             (source / "data").mkdir()
             (source / "index.html").write_text(
-                '<link rel="stylesheet" href="css/style.css">'
-                '<script src="js/app.js"></script>',
+                '<html><head><link rel="stylesheet" href="css/style.css"></head>'
+                '<body><script src="js/app.js"></script></body></html>',
                 encoding="utf-8",
             )
             (source / "js" / "app.js").write_text(
@@ -36,10 +36,14 @@ class BuildSiteTests(unittest.TestCase):
             stylesheet = (output / "css" / "style.css").read_text(encoding="utf-8")
             self.assertIn("css/style.css?v=abc123", html)
             self.assertIn("js/app.js?v=abc123", html)
+            self.assertIn("const expectedVersion = 'abc123';", html)
+            self.assertIn('new URL("version.json", document.baseURI)', html)
+            self.assertIn('fetch(manifestUrl, { cache: "no-store" })', html)
             self.assertIn("data/${file}.json?v=abc123", javascript)
             self.assertIn("https://example.com/data.json", javascript)
             self.assertIn("../images/bg.svg?v=abc123", stylesheet)
             self.assertTrue((output / "data" / "config.json").exists())
+            self.assertEqual((output / "version.json").read_text(encoding="utf-8"), "abc123")
             self.assertFalse((output / "README.md").exists())
 
     def test_replaces_existing_version_without_losing_other_query_parameters(self):

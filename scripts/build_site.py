@@ -76,6 +76,32 @@ def rewrite_content(path: Path, version: str) -> None:
     path.write_text(content, encoding="utf-8")
 
 
+def add_version_check(path: Path, version: str) -> None:
+    content = path.read_text(encoding="utf-8")
+    bootstrap = f"""<script>
+(() => {{
+  const expectedVersion = {version!r};
+  const manifestUrl = new URL("version.json", document.baseURI);
+  manifestUrl.searchParams.set("check", Date.now());
+  fetch(manifestUrl, {{ cache: "no-store" }})
+    .then((response) => {{
+      if (!response.ok) throw new Error(`Version check failed: ${{response.status}}`);
+      return response.text();
+    }})
+    .then((latestVersion) => {{
+      if (latestVersion.trim() === expectedVersion) return;
+      const currentUrl = new URL(location.href);
+      currentUrl.searchParams.set("v", latestVersion.trim());
+      location.replace(currentUrl.href);
+    }})
+    .catch((error) => console.warn("Unable to check for a newer site version.", error));
+}})();
+</script>
+"""
+    content = re.sub(r"</head>", bootstrap + "</head>", content, count=1, flags=re.IGNORECASE)
+    path.write_text(content, encoding="utf-8")
+
+
 def build_site(source: Path, version: str, output: Path) -> None:
     source = source.resolve()
     output = output.resolve()
@@ -96,6 +122,9 @@ def build_site(source: Path, version: str, output: Path) -> None:
     for path in output.rglob("*"):
         if path.is_file() and path.suffix.lower() in {".html", ".js", ".css"}:
             rewrite_content(path, version)
+            if path.suffix.lower() == ".html":
+                add_version_check(path, version)
+    (output / "version.json").write_text(version, encoding="utf-8")
 
 
 def main() -> None:

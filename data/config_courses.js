@@ -43,8 +43,8 @@ window.COURSES_CONFIG = [
         code: "ONC0251D",
         title: "Modeling and quantitative approaches to life science",
         semester: "1st",
-        examMode: "Project (maybe)",
-        period: "Winter session (maybe)",
+        examMode: null,
+        period: null,
         links: [
           { label: "Current academic year", url: "https://elearning.unito.it/medicina/course/view.php?id=23934" }
         ]

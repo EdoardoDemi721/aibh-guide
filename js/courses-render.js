@@ -6,7 +6,6 @@
 
   let activeFilter = "all";
 
-  const val = (v) => (v ? v : '<span class="tbd">TBD</span>');
   const badge = (cls, text) => `<span class="badge b-${cls}">${text}</span>`;
 
   function buildChips() {
@@ -44,10 +43,20 @@
   }
 
   function renderMeta(item) {
+    const fields = [
+      ["Exam mode", item.examMode],
+      ["Period", item.period],
+    ].filter(([, value]) => value);
+    if (!fields.length) return "";
+
     return `
       <div class="meta-grid">
-        <div class="meta-box"><small>Exam mode</small>${val(item.examMode)}</div>
-        <div class="meta-box"><small>Period</small>${val(item.period)}</div>
+        ${fields
+          .map(
+            ([label, value]) =>
+              `<div class="meta-box"><small>${label}</small>${value}</div>`
+          )
+          .join("")}
       </div>`;
   }
 
@@ -83,7 +92,7 @@
         <details class="course-card">
           ${head}
           <div class="course-body">
-            <div class="meta-box"><small>Final grade</small>${val(c.finalGrade)}</div>
+            ${c.finalGrade ? `<div class="meta-box"><small>Final grade</small>${c.finalGrade}</div>` : ""}
             ${modsHtml}
           </div>
         </details>`;

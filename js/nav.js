@@ -39,6 +39,6 @@
   const footer = document.getElementById("site-footer");
   if (footer) {
     footer.className = "site-footer";
-    footer.textContent = "Unofficial AIBH student guide — static site for GitHub Pages.";
+    footer.textContent = "Unofficial AIBH student guide.";
   }
 })();

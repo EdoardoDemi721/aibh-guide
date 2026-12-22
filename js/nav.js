@@ -1,0 +1,44 @@
+(function () {
+  const page = location.pathname.split("/").pop() || "index.html";
+  const items = [
+    ["index.html", "Home"],
+    ["courses.html", "Courses"],
+    ["timetable.html", "Timetable"],
+    ["faq.html", "FAQ"],
+  ];
+
+  const savedTheme = localStorage.getItem("theme");
+  if (savedTheme) document.documentElement.setAttribute("data-theme", savedTheme);
+
+  const header = document.getElementById("site-header");
+  if (header) {
+    header.className = "site-header";
+    header.innerHTML = `
+      <div class="header-inner">
+        <a class="brand" href="index.html">AIBH Guide</a>
+        <nav class="nav-links">
+          ${items
+            .map(
+              ([href, label]) =>
+                `<a href="${href}" class="${page === href ? "active" : ""}">${label}</a>`
+            )
+            .join("")}
+          <button class="btn-ghost" id="theme-toggle" type="button">Theme</button>
+        </nav>
+      </div>`;
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      const next =
+        document.documentElement.getAttribute("data-theme") === "dark"
+          ? "light"
+          : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("theme", next);
+    });
+  }
+
+  const footer = document.getElementById("site-footer");
+  if (footer) {
+    footer.className = "site-footer";
+    footer.textContent = "Unofficial AIBH student guide — static site for GitHub Pages.";
+  }
+})();

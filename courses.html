@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Courses — AIBH Guide</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Courses material & info</h1>
+      <p>Dati letti da <code>data/config_courses.js</code>.</p>
+    </section>
+
+    <div class="controls">
+      <input id="course-search" class="search-input" type="search" placeholder="Cerca corso o codice (es. ONC0254)...">
+      <div class="chips" id="filter-chips"></div>
+    </div>
+
+    <div id="course-list" class="course-list"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="js/nav.js"></script>
+  <script src="data/config_courses.js"></script>
+  <script src="js/courses-render.js"></script>
+</body>
+</html>

@@ -24,7 +24,7 @@
                 `<a href="${href}" class="${page === href ? "active" : ""}">${label}</a>`
             )
             .join("")}
-          <button class="btn-ghost" id="theme-toggle" type="button">Theme</button>
+          <button class="btn-ghost" id="theme-toggle" type="button" aria-label="Switch light/dark theme">◐</button>
         </nav>
       </div>`;
     document.getElementById("theme-toggle").addEventListener("click", () => {
@@ -40,6 +40,6 @@
   const footer = document.getElementById("site-footer");
   if (footer) {
     footer.className = "site-footer";
-    footer.textContent = "Unofficial AIBH student guide.";
+    footer.innerHTML = `Unofficial AIBH student guide.<span class="disclaimer">It may contain mistakes. For critical deadlines always check the official UniTo guidelines.</span>`;
   }
 })();

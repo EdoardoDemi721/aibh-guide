@@ -11,12 +11,12 @@
   function buildChips() {
     const semesters = [...new Set(courses.map((c) => c.semester).filter(Boolean))];
     const departments = [...new Set(courses.map((c) => c.department).filter(Boolean))];
-    const items = [["all", "All"], ...semesters.map((s) => [s, s]), ...departments.map((d) => [d, d.toUpperCase()])];
-    chipsEl.innerHTML = items
-      .map(
+    const groups = [[["all", "All"]], semesters.map((s) => [s, s]), departments.map((d) => [d, d.toUpperCase()])];
+    const chip =
         ([key, label]) =>
-          `<button class="chip ${key === activeFilter ? "active" : ""}" data-filter="${key}" type="button">${label}</button>`
-      )
+          `<button class="chip ${key === activeFilter ? "active" : ""}" data-filter="${key}" type="button">${label}</button>`;
+    chipsEl.innerHTML = groups
+      .map((g) => `<span class="chip-group">${g.map(chip).join("")}</span>`)
       .join("");
   }
 
@@ -60,12 +60,20 @@
       </div>`;
   }
 
+  function courseInfo(c) {
+    const modules = c.modules || [];
+    const modes = [...new Set((modules.length ? modules : [c]).map((m) => m.examMode).filter(Boolean))];
+    const parts = [];
+    if (modules.length) parts.push(`${modules.length} ${modules.length === 1 ? "module" : "modules"}`);
+    if (modes.length) parts.push(modes.join(", "));
+    return parts.length ? `<span class="course-info">${parts.join(", ")}</span>` : "";
+  }
+
   function renderCourse(c) {
     const head = `
       <summary>
-        <span class="course-title">${c.title} [${c.code}]</span>
+        <span><span class="course-title">${c.title}</span><span class="course-code">${c.code}</span>${courseInfo(c)}</span>
         <span class="badges">
-          ${c.semester ? badge(c.semester, c.semester) : ""}
           ${c.department ? badge(c.department, c.department) : ""}
         </span>
       </summary>`;
@@ -127,7 +135,14 @@
     });
 
     listEl.innerHTML = filtered.length
-      ? filtered.map(renderCourse).join("")
+      ? [...new Set(filtered.map((c) => c.semester || ""))]
+          .sort()
+          .map((s) => {
+            const title = s === "year" ? "Full year" : s ? `${s} semester` : "Other";
+            const cards = filtered.filter((c) => (c.semester || "") === s).map(renderCourse).join("");
+            return `<h2 class="semester-title">${title}</h2>${cards}`;
+          })
+          .join("")
       : `<p class="tbd">Nessun corso trovato.</p>`;
   }
 

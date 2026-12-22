@@ -218,3 +218,8 @@
   .tt-agenda-event { gap: 6px; }
   .tt-agenda-time { width: 86px; }
 }
+
+/* Allineamento al nuovo stile */
+.tt-panel { border-radius: var(--radius); }
+.tt-row button { border-radius: 999px; }
+.tt-row button.is-active { background: var(--text); border-color: var(--text); color: var(--bg); }

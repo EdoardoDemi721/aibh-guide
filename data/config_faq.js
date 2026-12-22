@@ -65,6 +65,15 @@ window.FAQ_CONFIG = {
     {
       // Ometti category per assegnare le FAQ a "Misc / Default".
       items: []
+    },
+    {
+      category: "Multi-module exams",
+      items: [
+        {
+          q: "How do courses with modules taught across multiple semesters work?",
+          a: "Some courses are divided into several modules taught across different semesters. You can only take the exams for modules whose classes have already been completed. The remaining modules will become available for examination after they have been taught, so from winter session for 1st semester and summer session for 2nd semester."
+        }
+      ]
     }
   ]
 };

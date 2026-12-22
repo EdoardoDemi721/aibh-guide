@@ -10,8 +10,9 @@ Struttura statica per GitHub Pages: HTML/CSS/JS puri, **corsi e FAQ separati nei
 ## Aggiungere una FAQ senza modificare file
 Da GitHub, apri **Actions → Add FAQ → Run workflow**, inserisci titolo, risposta
 in testo semplice e categoria, poi avvia il workflow. La FAQ viene aggiunta a
-`data/config_faq.js` con un commit su `main`; il push avvia automaticamente il
-deploy del sito. Le FAQ nella stessa categoria vengono mostrate insieme.
+`data/config_faq.js` con un commit su `main`; al termine, il workflow avvia
+esplicitamente il deploy del sito. In **Settings → Pages → Source** seleziona
+**GitHub Actions**. Le FAQ nella stessa categoria vengono mostrate insieme.
 
 ## Struttura
 - `index.html`: Home con disclaimer, quick links e sedi.

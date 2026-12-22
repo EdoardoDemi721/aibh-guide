@@ -148,6 +148,9 @@ window.COURSES_CONFIG = [
     period: null,
     links: [
       { label: "Current academic year", url: "https://math.i-learn.unito.it/course/view.php?id=2735" }
+    ],
+    guestPasswords: [
+      { label: "Guest", value: "idm2027!" }
     ]
   },
   {

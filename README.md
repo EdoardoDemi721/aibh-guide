@@ -18,3 +18,9 @@ Struttura statica per GitHub Pages: HTML/CSS/JS puri, **corsi e FAQ separati nei
 - `js/faq-render.js`: rendering e ricerca FAQ.
 - `data/config_courses.js`: dati corsi (bozza con 2 esempi).
 - `data/config_faq.js`: dati FAQ (bozza con 2 categorie di esempio).
+
+## Deploy e cache degli asset
+
+Il workflow `.github/workflows/pages.yml` pubblica il sito su GitHub Pages ad ogni push su `main` (o avvio manuale). Durante la build, gli URL locali di JS, CSS, JSON e degli altri asset statici ricevono automaticamente `?v=<commit SHA>`; i percorsi restano relativi e non è necessario aggiornare versioni a mano.
+
+`js/cache-bust.js` applica la stessa versione alle richieste dinamiche locali via `fetch`, `XMLHttpRequest` e agli elementi `<script>`/`<link>` creati a runtime. Per URL dinamici usati con API diverse, si può chiamare `assetUrl(url)`. In locale la pagina continua a funzionare con la versione `local`; l'output generato in `_site/` è ignorato da Git.

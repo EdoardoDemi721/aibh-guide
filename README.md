@@ -7,6 +7,12 @@ Struttura statica per GitHub Pages: HTML/CSS/JS puri, **corsi e FAQ separati nei
 - **FAQ:** solo `data/config_faq.js`
 - Il resto (home, sedi, disclaimer, nav) è hardcodato negli HTML.
 
+## Aggiungere una FAQ senza modificare file
+Da GitHub, apri **Actions → Add FAQ → Run workflow**, inserisci titolo, risposta
+in testo semplice e categoria, poi avvia il workflow. La FAQ viene aggiunta a
+`data/config_faq.js` con un commit su `main`; il push avvia automaticamente il
+deploy del sito. Le FAQ nella stessa categoria vengono mostrate insieme.
+
 ## Struttura
 - `index.html`: Home con disclaimer, quick links e sedi.
 - `courses.html`: pagina corsi vuota che legge `data/config_courses.js` (filtri generati in automatico dai dati).

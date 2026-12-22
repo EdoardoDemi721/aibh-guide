@@ -1,0 +1,48 @@
+name: Add FAQ
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: FAQ title
+        required: true
+        type: string
+      answer:
+        description: FAQ answer (plain text; new lines are preserved)
+        required: true
+        type: string
+      category:
+        description: FAQ category
+        required: true
+        default: Misc / Default
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: add-faq
+  cancel-in-progress: false
+
+jobs:
+  add-faq:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Add FAQ to configuration
+        env:
+          FAQ_TITLE: ${{ inputs.title }}
+          FAQ_ANSWER: ${{ inputs.answer }}
+          FAQ_CATEGORY: ${{ inputs.category }}
+        run: node scripts/add_faq.js
+      - name: Commit and push FAQ
+        env:
+          FAQ_TITLE: ${{ inputs.title }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/config_faq.js
+          git commit -m "Add FAQ: $FAQ_TITLE"
+          git push origin HEAD:main

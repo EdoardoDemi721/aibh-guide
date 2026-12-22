@@ -39,3 +39,35 @@ test("renders uncategorized FAQs under the configured default category", () => {
   assert.match(listEl.innerHTML, /<details class="faq-item">/);
   assert.match(listEl.innerHTML, /How do I ask another question\?/);
 });
+
+test("combines FAQ groups with the same category", () => {
+  const listEl = { innerHTML: "" };
+  const searchEl = {
+    value: "",
+    addEventListener() {},
+  };
+  const context = {
+    document: {
+      getElementById(id) {
+        return id === "faq-list" ? listEl : searchEl;
+      },
+    },
+    window: {
+      FAQ_CONFIG: {
+        categories: [
+          { category: "Enrollment", items: [{ q: "Question one", a: "Answer one" }] },
+          { category: "Enrollment", items: [{ q: "Question two", a: "Answer two" }] },
+        ],
+      },
+    },
+  };
+
+  runInNewContext(
+    readFileSync(path.join(__dirname, "../js/faq-render.js"), "utf8"),
+    context
+  );
+
+  assert.equal((listEl.innerHTML.match(/<h2>Enrollment<\/h2>/g) || []).length, 1);
+  assert.match(listEl.innerHTML, /Question one/);
+  assert.match(listEl.innerHTML, /Question two/);
+});

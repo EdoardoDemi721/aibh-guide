@@ -24,8 +24,10 @@ test("renders uncategorized FAQs under the configured default category", () => {
     readFileSync(path.join(__dirname, "../data/config_faq.js"), "utf8"),
     context
   );
-  const defaultCategory =
-    window.FAQ_CONFIG.categories[window.FAQ_CONFIG.categories.length - 1];
+  const defaultCategory = window.FAQ_CONFIG.categories.find(
+    (category) => !category.category
+  );
+  assert.ok(defaultCategory, "the FAQ config should include an uncategorized group");
   defaultCategory.items.push({
     q: "How do I ask another question?",
     a: "Contact the course team.",

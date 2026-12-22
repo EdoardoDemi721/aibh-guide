@@ -23,7 +23,7 @@ jobs:
       - name: Test asset versioning
         run: |
           python -m unittest discover -s tests
-          node --test tests/cache-bust.test.cjs
+          node --test tests/*.test.cjs
       - name: Build site
         run: python scripts/build_site.py --version "$GITHUB_SHA"
       - uses: actions/upload-pages-artifact@v3

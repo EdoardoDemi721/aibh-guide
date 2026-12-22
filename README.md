@@ -17,7 +17,7 @@ Struttura statica per GitHub Pages: HTML/CSS/JS puri, **corsi e FAQ separati nei
 - `js/courses-render.js`: rendering e filtri corsi.
 - `js/faq-render.js`: rendering e ricerca FAQ.
 - `data/config_courses.js`: dati corsi (bozza con 2 esempi).
-- `data/config_faq.js`: dati FAQ (bozza con 2 categorie di esempio).
+- `data/config_faq.js`: FAQ raggruppate per categoria; i gruppi senza `category` usano `Misc / Default`.
 
 ## Deploy e cache degli asset
 

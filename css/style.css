@@ -246,7 +246,7 @@ code {
 
 /* FAQ */
 .faq-group { margin-bottom: 22px; }
-.faq-group h2 { font-size: 17px; margin: 0 0 8px; }
+.faq-group h2 { font-size: 16px; font-weight: 700; margin: 0 0 8px; }
 .faq-item {
   background: var(--surface);
   border: 1px solid var(--border);

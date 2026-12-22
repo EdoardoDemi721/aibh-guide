@@ -1,15 +1,18 @@
 (function () {
   const listEl = document.getElementById("faq-list");
   const searchEl = document.getElementById("faq-search");
-  const groups = window.FAQ_CONFIG || [];
+  const config = window.FAQ_CONFIG || {};
+  const defaultCategory = config.defaultCategory || "Misc / Default";
+  const groups = config.categories || [];
 
   function draw() {
     const q = (searchEl.value || "").trim().toLowerCase();
     const html = groups
       .map((g) => {
+        const category = g.category || defaultCategory;
         const items = (g.items || []).filter((it) => {
           if (!q) return true;
-          return `${g.category} ${it.q} ${it.a}`.toLowerCase().includes(q);
+          return `${category} ${it.q} ${it.a}`.toLowerCase().includes(q);
         });
         if (!items.length) return "";
         const itemsHtml = items
@@ -21,7 +24,7 @@
             </details>`
           )
           .join("");
-        return `<section class="faq-group"><h2>${g.category}</h2>${itemsHtml}</section>`;
+        return `<section class="faq-group"><h2>${category}</h2>${itemsHtml}</section>`;
       })
       .filter(Boolean)
       .join("");

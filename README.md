@@ -17,11 +17,13 @@ deploy del sito. Le FAQ nella stessa categoria vengono mostrate insieme.
 - `index.html`: Home con disclaimer, quick links e sedi.
 - `courses.html`: pagina corsi vuota che legge `data/config_courses.js` (filtri generati in automatico dai dati).
 - `faq.html`: pagina FAQ vuota che legge `data/config_faq.js` (categorie e ricerca istantanea).
-- `timetable.html`: placeholder orari.
+- `timetable.html`: calendario filtrabile UniTo con viste settimanale e agenda.
 - `css/style.css`: stili comuni + tema chiaro/scuro.
+- `css/timetable.css`: stili del calendario.
 - `js/nav.js`: header/footer condivisi + toggle tema.
 - `js/courses-render.js`: rendering e filtri corsi.
 - `js/faq-render.js`: rendering e ricerca FAQ.
+- `js/timetable.js`: caricamento e rendering del calendario, filtri per insegnamento.
 - `data/config_courses.js`: dati corsi (bozza con 2 esempi).
 - `data/config_faq.js`: FAQ raggruppate per categoria; i gruppi senza `category` usano `Misc / Default`.
 

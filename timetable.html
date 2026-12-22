@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Timetable — AIBH Guide</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/timetable.css">
 </head>
 <body>
   <header id="site-header"></header>
@@ -12,17 +13,47 @@
   <main class="container">
     <section class="hero">
       <h1>Timetable</h1>
-      <p>View the official timetable published by the University of Turin.</p>
+      <p>Browse your classes from the University of Turin calendar.</p>
     </section>
 
-    <div class="card">
-      <h3>UniTo public timetable</h3>
-      <p><a href="https://unito.prod.up.cineca.it/calendarioPubblico/linkCalendarioId=6a8ffd7d0eebc9001473b573">Open the official timetable</a></p>
+    <div class="tt-app">
+      <aside class="tt-panel tt-sidebar">
+        <div class="tt-side-heading">
+          <h2>Class timetable</h2>
+          <button id="tt-side-toggle" class="tt-chevron" type="button" aria-expanded="true"></button>
+        </div>
+        <div id="tt-side-body">
+          <div class="tt-row"><button id="tt-reload" type="button">Refresh</button></div>
+          <div id="tt-status" role="status" aria-live="polite"></div>
+          <div id="tt-names" class="tt-names"></div>
+        </div>
+      </aside>
+
+      <section class="tt-panel tt-main" aria-label="Timetable calendar">
+        <div class="tt-toolbar">
+          <div class="tt-row">
+            <button id="tt-prev" type="button" aria-label="Previous period">‹</button>
+            <button id="tt-today" type="button">Today</button>
+            <button id="tt-next" type="button" aria-label="Next period">›</button>
+            <h2 id="tt-range" aria-live="polite"></h2>
+          </div>
+          <div class="tt-row" aria-label="Calendar view">
+            <button id="tt-week" type="button" data-view="week">Week</button>
+            <button id="tt-agenda" type="button" data-view="agenda">Agenda</button>
+          </div>
+        </div>
+        <div id="tt-view"></div>
+      </section>
+    </div>
+
+    <div class="notice tt-notice">
+      The displayed classes are filtered from the <a href="https://unito.prod.up.cineca.it/calendarioPubblico/linkCalendarioId=6a8ffd7d0eebc9001473b573">official UniTo timetable</a>.
     </div>
   </main>
 
   <footer id="site-footer"></footer>
   <script src="js/cache-bust.js"></script>
   <script src="js/nav.js"></script>
+  <script src="js/timetable.js"></script>
 </body>
 </html>

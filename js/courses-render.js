@@ -23,7 +23,7 @@
   function renderLinks(links) {
     if (!links || !links.length) return "";
     return `<div>${links
-      .map((l) => `<a href="${l.url}" target="_blank" rel="noopener">🔗 ${l.label}</a>`)
+      .map((l) => `<a href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`)
       .join("<br>")}</div>`;
   }
 

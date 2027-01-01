@@ -27,23 +27,23 @@
               <circle cx="2" cy="2" r="1.6" fill="currentColor" opacity=".35"/>
             </pattern>
           </defs>
-          <rect x="40" y="40" width="320" height="320" rx="160" fill="url(#dots)"/>
-          <circle cx="200" cy="200" r="118" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/>
-          <circle cx="200" cy="200" r="78" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7"/>
-          <g fill="currentColor">
+          <rect class="art-dots" x="40" y="40" width="320" height="320" rx="160" fill="url(#dots)"/>
+          <circle class="art-ring art-ring-1" cx="200" cy="200" r="118" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/>
+          <circle class="art-ring art-ring-2" cx="200" cy="200" r="78" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".7"/>
+          <g class="art-nodes" fill="currentColor">
             <circle cx="200" cy="82" r="9"/><circle cx="302" cy="259" r="9"/><circle cx="98" cy="259" r="9"/>
             <circle cx="200" cy="122" r="6"/><circle cx="268" cy="239" r="6"/><circle cx="132" cy="239" r="6"/>
-            <circle cx="200" cy="200" r="24"/>
+            <circle class="art-core" cx="200" cy="200" r="24"/>
           </g>
-          <g stroke="currentColor" stroke-width="1.5" opacity=".6">
-            <path d="M200 82 200 176M302 259 221 212M98 259 179 212M200 122 268 239 132 239Z" fill="none"/>
+          <g class="art-lines" stroke="currentColor" stroke-width="1.5" opacity=".6">
+            <path pathLength="1" d="M200 82 200 176M302 259 221 212M98 259 179 212M200 122 268 239 132 239Z" fill="none"/>
           </g>
         </svg>
       </div>
     </section>
 
     <div class="container">
-      <section class="quick" aria-label="Sections">
+      <section class="quick reveal-group" aria-label="Sections">
         <a class="quick-card" href="courses.html">
           <span class="quick-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/></svg>
@@ -70,18 +70,12 @@
         </a>
       </section>
 
-      <section class="stats" aria-label="The guide in numbers">
-        <div><strong data-stat="courses">–</strong><span>courses</span></div>
-        <div><strong data-stat="modules">–</strong><span>modules</span></div>
-        <div><strong data-stat="faqs">–</strong><span>answered questions</span></div>
-        <div><strong>3</strong><span>locations</span></div>
-      </section>
 
-      <div class="section-head">
+      <div class="section-head reveal">
         <h2 class="section-title">Locations</h2>
         <p>Where lectures take place during the year.</p>
       </div>
-      <div class="places">
+      <div class="places reveal-group">
         <div>
           <iframe class="map" loading="lazy" title="Map: San Luigi Gonzaga Hospital"
             src="https://www.google.com/maps?q=San+Luigi+Gonzaga+Hospital%2C+Regione+Gonzole%2C+10%2C+Orbassano+TO&amp;output=embed"></iframe>
@@ -107,8 +101,6 @@
   <footer id="site-footer"></footer>
   <script src="js/cache-bust.js"></script>
   <script src="js/nav.js"></script>
-  <script src="data/config_courses.js"></script>
-  <script src="data/config_faq.js"></script>
-  <script src="js/home.js"></script>
+  <script src="js/motion.js"></script>
 </body>
 </html>

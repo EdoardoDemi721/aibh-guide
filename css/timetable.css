@@ -11,7 +11,7 @@
   border-radius: var(--radius);
   background: var(--surface);
 }
-.tt-sidebar { align-self: start; position: sticky; top: 80px; }
+.tt-sidebar { align-self: start; position: sticky; top: 130px; }
 .tt-side-heading, .tt-toolbar, .tt-row { display: flex; align-items: center; gap: 6px; }
 .tt-side-heading, .tt-toolbar { justify-content: space-between; flex-wrap: wrap; }
 .tt-side-heading h2 {
@@ -36,7 +36,7 @@
   cursor: pointer;
   transition: border-color .15s, background-color .15s;
 }
-.tt-row button:hover { border-color: var(--border-strong); background: var(--surface-2); }
+.tt-row button:hover { border-color: var(--accent); color: var(--accent); }
 #tt-prev, #tt-next { width: 34px; padding: 0; font-size: 18px; }
 .tt-row[aria-label="Calendar view"] {
   gap: 2px;
@@ -46,7 +46,7 @@
 }
 .tt-row[aria-label="Calendar view"] button { min-height: 28px; border-color: transparent; background: transparent; color: var(--muted); }
 .tt-row[aria-label="Calendar view"] button.is-active { border-color: transparent; background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-.tt-row button.is-active { border-color: var(--text); background: var(--text); color: var(--bg); }
+.tt-row button.is-active { border-color: var(--accent); background: var(--accent); color: #fff; }
 .tt-row button:focus-visible, .tt-names input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 .tt-row button.tt-chevron, .tt-chevron {
@@ -62,9 +62,9 @@
 .tt-chevron:hover { background: var(--surface-2); color: var(--text); }
 #tt-side-body { margin-top: 14px; }
 #tt-status { min-height: 18px; margin-top: 8px; color: var(--muted); font-size: 12px; }
-#tt-status.is-error { color: var(--accent); }
+#tt-status.is-error { color: var(--red); }
 .tt-names { margin-top: 10px; padding-top: 6px; border-top: 1px solid var(--border); font-size: 14px; }
-.tt-names input { accent-color: var(--text); }
+.tt-names input { accent-color: var(--accent); }
 .tt-group { display: flex; align-items: center; gap: 2px; margin: 12px 0 2px; font-weight: 600; line-height: 1.3; }
 .tt-group label { display: flex; flex: 1; min-width: 0; align-items: center; gap: 8px; cursor: pointer; }
 .tt-group small, .tt-name small { color: var(--muted); font-weight: 400; }

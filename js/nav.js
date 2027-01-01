@@ -1,5 +1,7 @@
 (function () {
-  const page = location.pathname.split("/").pop() || "index.html";
+  const file = location.pathname.split("/").pop() || "index.html";
+  // le pagine di dettaglio evidenziano la voce di menu della loro sezione
+  const page = { "course.html": "courses.html" }[file] || file;
   const items = [
     ["index.html", "Home"],
     ["courses.html", "Courses"],
@@ -53,7 +55,7 @@
   // Breadcrumb nelle pagine interne
   const pageTitle = document.querySelector(".page-title");
   const current = items.find(([href]) => href === page);
-  if (pageTitle && current && page !== "index.html") {
+  if (pageTitle && current && page === file && page !== "index.html" && pageTitle.dataset.breadcrumb !== "manual") {
     pageTitle.insertAdjacentHTML(
       "afterbegin",
       `<nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span>${current[1]}</span></nav>`

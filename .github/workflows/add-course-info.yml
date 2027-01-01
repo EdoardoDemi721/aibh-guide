@@ -1,0 +1,88 @@
+name: Add course info
+
+on:
+  workflow_dispatch:
+    inputs:
+      course:
+        description: Course code (e.g. ONC0252)
+        required: true
+        type: string
+      kind:
+        description: What to add
+        required: true
+        type: choice
+        options: [deadline, note, faq]
+      date:
+        description: "Date YYYY-MM-DD (deadline: when it is; note: when it was said)"
+        required: false
+        type: string
+      title:
+        description: "Deadline title / FAQ question / note author"
+        required: false
+        type: string
+      text:
+        description: "Note text / FAQ answer / optional deadline details (plain text)"
+        required: false
+        type: string
+      type:
+        description: Deadline type (deadlines only)
+        required: false
+        type: choice
+        default: exam
+        options: [exam, booking, deadline, other]
+      time:
+        description: "Deadline time HH:MM (optional)"
+        required: false
+        type: string
+      source:
+        description: "Where it comes from (Lecture, Email, Moodle…), notes only"
+        required: false
+        type: string
+      module:
+        description: "Module code, if it concerns one module (e.g. ONC0252D)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: add-course-info
+  cancel-in-progress: false
+
+jobs:
+  add-course-info:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Update course file
+        env:
+          COURSE_CODE: ${{ inputs.course }}
+          COURSE_KIND: ${{ inputs.kind }}
+          COURSE_DATE: ${{ inputs.date }}
+          COURSE_TITLE: ${{ inputs.title }}
+          COURSE_TEXT: ${{ inputs.text }}
+          COURSE_TYPE: ${{ inputs.type }}
+          COURSE_TIME: ${{ inputs.time }}
+          COURSE_SOURCE: ${{ inputs.source }}
+          COURSE_MODULE: ${{ inputs.module }}
+        run: node scripts/add_course_info.js
+      - name: Validate data
+        run: node --test tests/*.test.cjs
+      - name: Commit and push
+        env:
+          COURSE_CODE: ${{ inputs.course }}
+          COURSE_KIND: ${{ inputs.kind }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/courses
+          git commit -m "Add $COURSE_KIND to $COURSE_CODE"
+          git push origin HEAD:main
+      - name: Deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

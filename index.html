@@ -49,7 +49,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M8 7h7M8 11h5"/></svg>
           </span>
           <h2>Courses &amp; Moodle</h2>
-          <p>Link Moodle, modalità d'esame e password guest.</p>
+          <p>One page per course: exam rules, Moodle, deadlines and notes from the professors.</p>
           <span class="quick-more">Open courses →</span>
         </a>
         <a class="quick-card" href="timetable.html">
@@ -70,6 +70,18 @@
         </a>
       </section>
 
+
+
+      <section class="home-deadlines reveal" aria-labelledby="deadlines-title">
+        <div class="section-head section-head-row">
+          <div>
+            <h2 class="section-title" id="deadlines-title">Upcoming deadlines</h2>
+            <p>Exams, bookings and enrolment dates from every course.</p>
+          </div>
+          <button class="btn-ghost btn-ics" type="button" id="deadlines-ics" hidden>Add all to calendar (.ics)</button>
+        </div>
+        <ol class="deadline-list" id="home-deadlines"></ol>
+      </section>
 
       <div class="section-head reveal">
         <h2 class="section-title">Locations</h2>
@@ -102,5 +114,10 @@
   <script src="js/cache-bust.js"></script>
   <script src="js/nav.js"></script>
   <script src="js/motion.js"></script>
+  <script src="data/site.js"></script>
+  <script src="data/deadlines.js"></script>
+  <script src="data/courses/index.js"></script>
+  <script src="js/aibh-data.js"></script>
+  <script src="js/home-deadlines.js"></script>
 </body>
 </html>

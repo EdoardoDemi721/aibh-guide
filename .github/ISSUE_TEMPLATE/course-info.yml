@@ -1,0 +1,46 @@
+name: Course info
+description: Suggest an exam rule, a deadline, a note from a professor or a question for a course.
+title: "[COURSE] "
+labels: ["course-info"]
+body:
+  - type: input
+    id: course
+    attributes:
+      label: Course code
+      description: For example ONC0252. You find it on the course page.
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it?
+      options:
+        - Deadline (exam, booking, submission…)
+        - Note from a professor
+        - Exam rules / format
+        - Question and answer
+        - Fix something wrong
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: When the deadline is, or when the professor said it (YYYY-MM-DD).
+  - type: input
+    id: module
+    attributes:
+      label: Module
+      description: Only if it concerns a single module (e.g. ONC0252D).
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What should the guide say?
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Lecture, email, Moodle announcement…

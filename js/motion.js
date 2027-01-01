@@ -6,7 +6,8 @@
 
   document.documentElement.classList.add("js-motion");
 
-  const SELECTOR = ".reveal, .reveal-group > *, .course-card, .semester-title, .faq-group, .tt-panel";
+  const SELECTOR =
+    ".reveal, .reveal-group > *, .course-card, .semester-title, .faq-group, .tt-panel, .course-section, .module-card, .deadline";
 
   const observer = new IntersectionObserver(
     (entries) => {

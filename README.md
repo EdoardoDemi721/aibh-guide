@@ -1,32 +1,48 @@
-# AIBH Guide (v2)
+# AIBH Guide
 
-Struttura statica per GitHub Pages: HTML/CSS/JS puri, **corsi e FAQ separati nei file config**.
+Sito statico per GitHub Pages: HTML/CSS/JS puri, **tutti i contenuti nei file di `data/`**.
 
 ## Cosa modificare quando aggiungi contenuti
-- **Corsi:** solo `data/config_courses.js`
-- **FAQ:** solo `data/config_faq.js`
-- Il resto (home, sedi, disclaimer, nav) è hardcodato negli HTML.
+Tutti i contenuti stanno in `data/`: HTML e JS non vanno toccati.
 
-## Aggiungere una FAQ senza modificare file
-Da GitHub, apri **Actions → Add FAQ → Run workflow**, inserisci titolo, risposta
-in testo semplice e categoria, poi avvia il workflow. La FAQ viene aggiunta a
-`data/config_faq.js` con un commit su `main`; al termine, il workflow avvia
-esplicitamente il deploy del sito. In **Settings → Pages → Source** seleziona
-**GitHub Actions**. Le FAQ nella stessa categoria vengono mostrate insieme.
+| Cosa | Dove |
+|---|---|
+| Un corso (esame, moduli, link, password, indicazioni dei prof, scadenze, domande) | `data/courses/<codice>.js` |
+| Quali corsi compaiono e in che ordine | `data/courses/index.js` |
+| Nuovo corso | copia `data/courses/_template.js`, poi aggiungi il codice a `index.js` |
+| Scadenze generali (iscrizioni, tasse…) | `data/deadlines.js` |
+| FAQ generali | `data/config_faq.js` |
+| Impostazioni (repo, quante scadenze in home) | `data/site.js` |
+
+Tutti i campi dei corsi sono spiegati in [`data/courses/README.md`](data/courses/README.md).
+Prima di ogni deploy i test controllano i dati (date, codici dei moduli, file
+elencati nel manifest…): se qualcosa non va il deploy si ferma e il messaggio
+dice cosa correggere.
+
+## Aggiungere contenuti senza modificare file
+Da GitHub, **Actions**:
+- **Add course info**: aggiunge a un corso una scadenza, un'indicazione di un
+  professore o una domanda, poi ripubblica il sito.
+- **Add FAQ**: aggiunge una FAQ generale a `data/config_faq.js`.
+
+Chi non ha accesso alla repo può usare il link **Suggest an update** in fondo a
+ogni pagina corso: apre una issue con il modulo `course-info`, da approvare e
+inserire con il workflow qui sopra.
+
+In **Settings → Pages → Source** deve essere selezionato **GitHub Actions**.
 
 ## Struttura
-- `index.html`: Home con disclaimer, quick links e sedi.
-- `courses.html`: pagina corsi vuota che legge `data/config_courses.js` (filtri generati in automatico dai dati).
-- `faq.html`: pagina FAQ vuota che legge `data/config_faq.js` (categorie e ricerca istantanea).
+- `index.html`: home con accesso rapido, prossime scadenze (con export .ics) e sedi.
+- `courses.html`: indice dei corsi con ricerca e filtri.
+- `course.html?id=<codice>`: pagina del singolo corso (panoramica, esame, moduli,
+  indicazioni dei prof, scadenze, domande), generata dai dati.
+- `faq.html`: FAQ generali + le domande dei singoli corsi.
 - `timetable.html`: calendario filtrabile UniTo con viste settimanale e agenda.
-- `css/style.css`: stili comuni + tema chiaro/scuro.
-- `css/timetable.css`: stili del calendario.
-- `js/nav.js`: header/footer condivisi + toggle tema.
-- `js/courses-render.js`: rendering e filtri corsi.
-- `js/faq-render.js`: rendering e ricerca FAQ.
-- `js/timetable.js`: caricamento e rendering del calendario, filtri per insegnamento.
-- `data/config_courses.js`: dati corsi (bozza con 2 esempi).
-- `data/config_faq.js`: FAQ raggruppate per categoria; i gruppi senza `category` usano `Misc / Default`.
+- `js/aibh-data.js`: libreria condivisa (caricamento corsi, date, calendario .ics).
+- `js/courses-render.js`, `js/course-page.js`, `js/home-deadlines.js`, `js/faq-render.js`: rendering delle pagine.
+- `js/nav.js`: header/footer condivisi + tema; `js/motion.js`: animazioni.
+- `css/style.css`, `css/timetable.css`: stili.
+- `scripts/add_course_info.js`, `scripts/add_faq.js`: usati dai workflow.
 
 ## Deploy e cache degli asset
 
